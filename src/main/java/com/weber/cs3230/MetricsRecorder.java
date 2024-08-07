@@ -11,7 +11,7 @@ import java.util.concurrent.Executors;
 
 @Component
 public class MetricsRecorder {
-    private static final String APP_NAME = "cs3230-student-4-5c0302076aeb";
+    public static final String APP_NAME = "cs3230-student-4-5c0302076aeb";
     private static final String URL_STRING = "https://alexa-ghost.herokuapp.com/metric";
 
     private final HttpCommunicator<Metric> httpCommunicator;
