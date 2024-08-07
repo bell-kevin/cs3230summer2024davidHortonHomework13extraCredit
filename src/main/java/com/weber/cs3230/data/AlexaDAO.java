@@ -1,5 +1,6 @@
 package com.weber.cs3230.data;
 
+import com.weber.cs3230.MetricsRecorder;
 import com.weber.cs3230.dto.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -300,7 +301,7 @@ public class AlexaDAO {
                 "FROM axmetrics WHERE appname = ? GROUP BY eventname";
         try (Connection connection = getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, alexaAppID);
+            statement.setString(1, MetricsRecorder.APP_NAME);
             try (ResultSet rs = statement.executeQuery()) {
                 while (rs.next()) {
                     MetricDetail metricDetail = new MetricDetail();
